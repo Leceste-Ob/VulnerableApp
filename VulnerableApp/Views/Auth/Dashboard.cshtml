@@ -1,0 +1,15 @@
+﻿@model VulnerableApp.Models.User
+
+<h2>Dashboard</h2>
+
+@if (Model != null)
+{
+    <p>Bienvenido @Model.Username</p>
+
+    <ul>
+        <li>Email: @Model.Email</li>
+        <li>Balance: $@Model.Balance</li>
+    </ul>
+}
+
+<a href="/Auth/Logout">Cerrar sesión</a>
