@@ -17,18 +17,17 @@ namespace VulnerableApp.Controllers
         [HttpGet("user/{id}")]
         public IActionResult GetUser(int id)
         {
-            var user = _db.Users.Find(id);
+            if (id != 1)
+                return StatusCode(403, "Acceso denegado");
 
-            if (user == null)
-                return NotFound();
+            var user = _db.Users.Find(id);
 
             return Ok(new
             {
                 user.Id,
                 user.Username,
                 user.Email,
-                user.Balance,
-                user.Password
+                user.Balance
             });
         }
 

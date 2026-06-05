@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VulnerableApp.Data;
+using BCrypt.Net;
 
 namespace VulnerableApp.Controllers
 {
@@ -26,11 +27,11 @@ namespace VulnerableApp.Controllers
                 return RedirectToAction("Dashboard");
             }
 
-            string query = "SELECT * FROM Users WHERE Username = '" + username + "' AND Password = '" + password + "'";
+            var user = _db.Users
+                .FirstOrDefault(u => u.Username == username);
 
-            var user = _db.Users.FromSqlRaw(query).FirstOrDefault();
-
-            if (user != null)
+            if (user != null &&
+                BCrypt.Net.BCrypt.Verify(password, user.Password))
             {
                 HttpContext.Session.SetString("User", user.Username);
                 HttpContext.Session.SetInt32("UserId", user.Id);
